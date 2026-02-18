@@ -23,16 +23,6 @@ function hasFirebaseConfig(cfg) {
 async function loadConfig() {
   const browserConfig = typeof window !== 'undefined' ? window.__SNIST_FIREBASE_CONFIG : null;
   if (hasFirebaseConfig(browserConfig)) return browserConfig;
-
-  try {
-    const res = await fetch('/api/config/firebase');
-    if (!res.ok) return null;
-    const apiConfig = await res.json();
-    if (hasFirebaseConfig(apiConfig)) return apiConfig;
-  } catch (err) {
-    console.warn('Could not load Firebase config from backend:', err);
-  }
-
   return null;
 }
 

@@ -189,6 +189,15 @@ function inferCategory(companyName = '') {
   return 'fresher';
 }
 
+function deriveNameFromEmail(email = '') {
+  const base = String(email).split('@')[0] || 'snist user';
+  return base
+    .split(/[._-]/g)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
 function salaryNumber(ctcString = '') {
   const match = ctcString.replace(/[,₹]/g, '').match(/(\d+(\.\d+)?)/);
   return match ? parseFloat(match[1]) : 0;
